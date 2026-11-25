@@ -23,7 +23,11 @@ class YqqSpider(RedisSpider):
     allowed_domains = ["y.qq.com"]
     CALLBACKS = {"singer_data": "singer_list_parse", "song_data": "song_list_parse"}
     custom_settings = {
-        "DOWNLOADER_MIDDLEWARES": {"GH_scrapy.middlewares.YqqScrapyDownloaderMiddleware": 543},
+        "DOWNLOADER_MIDDLEWARES": {
+            "GH_scrapy.ratelimit.RateLimitMiddleware": 550,  # 放在签名之后
+            "GH_scrapy.middlewares.YqqScrapyDownloaderMiddleware": 543,
+            "GH_scrapy.guard.GuardMiddleware": 540,  # 放在解密之后
+        },
         "ITEM_PIPELINES": {"GH_scrapy.pipelines.YqqMySQLPipeline": 300},
         "CONCURRENT_REQUESTS_PER_DOMAIN": 2,
         "DOWNLOAD_DELAY": 0.05,

@@ -1,12 +1,10 @@
 from scrapy import signals
 # useful for handling different item types with a single interface
-from itemadapter import ItemAdapter
 
 import time
 from urllib.parse import urlencode
 from server import signer
 from server.yqq_data import data2middlewares
-import orjson
 
 import asyncio
 

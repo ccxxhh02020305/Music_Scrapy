@@ -91,3 +91,8 @@ def decrypt_resp(resp):
     #     raise RuntimeError("sign 被拒绝，重新签名")
     # print(de_resp)
     return de_resp
+
+def reset_engine():
+    global _engine
+    with _call_lock:
+        _engine = None

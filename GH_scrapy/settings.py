@@ -13,6 +13,19 @@ NEWSPIDER_MODULE = "GH_scrapy.spiders"
 
 ADDONS = {}
 
+# 速率与重试
+RATE_DEFAULT_QPS = 3
+RATE_BURST = 1.5   # 桶容量 = qps * burst
+
+RETRY_MAX_ATTEMPTS = 3
+RETRY_ENABLED = False  # 关掉 scrapy 自带的，统一走 guard
+
+DELAY_QUEUE_KEY = "%(spider)s:delayed"
+DLQ_KEY = "%(spider)s:dlq"
+
+DELAY_REQUEUE_INTERVAL = 15
+EGRESS_REFRESH_INTERVAL = 600
+
 
 # Crawl responsibly by identifying yourself (and your website) on the user-agent
 # YQQ_REQUEST_HEADERS = {
@@ -53,7 +66,9 @@ MAX_IDLE_TIME_BEFORE_CLOSE = 30
 # Enable or disable extensions
 # See https://docs.scrapy.org/en/latest/topics/extensions.html
 EXTENSIONS = {
-   "scrapy.extensions.telnet.TelnetConsole": None,
+    "scrapy.extensions.telnet.TelnetConsole": None,
+    "extensions.egress.EgressTracker": 500,
+    "extensions.delay.DelayRequeuer": 510,
 }
 
 
@@ -80,7 +95,7 @@ REDIS_HOST = os.environ.get("REDIS_HOST", "192.168.50.2")
 REDIS_PORT = int(os.environ.get("REDIS_PORT", "6379"))
 REDIS_DB = int(os.environ.get("REDIS_DB", "0"))
 REDIS_PARAMS = {
-    "password": os.environ.get("REDIS_PASSWORD", "85696060CCxxhh"),
+    "password": os.environ.get("REDIS_PASSWORD") or None,
 }
 
 # Enable and configure the AutoThrottle extension (disabled by default)
