@@ -66,7 +66,7 @@ globalThis.matchMedia = () => ({ matches: false, addListener() {}, removeListene
 globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 0);
 """
 
-_SIGN_PATH = Path(__file__).resolve().parent.parent / "parsers" / "tme_sign.js"
+_SIGN_PATH = Path(__file__).resolve().parent.parent / "server" / "tme_sign.js"
 _engine: never_jscore.JSEngine | None = None
 _init_lock = threading.Lock()
 
@@ -155,6 +155,8 @@ def song_data(singerMid):
                  # "req_6":{"method":"cgi_qry_concern_num","module":"Concern.ConcernSystemServer","param":{"vec_userinfo":[{"userid":"001fNHEf1SFEFN","usertype":1}]}}, # 关注数
                  "req_7":{"method":"GetSimilarSingerList","param":{"singerMid":singerMid,"num":5},"module":"music.SimilarSingerSvr"}, # 相似歌手
                  # "req_8":{"module":"music.paycenterapi.LoginStateVerificationApi","method":"GetChargeAccount","param":{"appid":"mlive"}}
+                 # 追加排行榜
+                 "req_1": {"module": "musicToplist.ToplistInfoServer", "method": "GetDetail", "param": {"topid": 4, "offset": 0, "num": 100, "period": ""}}  # topid：榜单id；num：返回该榜歌曲数量
                  }
 
     return data_song
